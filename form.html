@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Form</title>
+  <script>
+    function validateForm() {
+      const name = document.forms["myForm"]["name"].value.trim();
+      const email = document.forms["myForm"]["email"].value.trim();
+      const password = document.forms["myForm"]["password"].value.trim();
+
+      if (name === "" || email === "" || password === "") {
+        alert("All fields are required!");
+        return false;
+      }
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        alert("Please enter a valid email address!");
+        return false;
+      }
+
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters long!");
+        return false;
+      }
+
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <h2>Registration Form</h2>
+  <form name="myForm" action="submit.php" method="POST" onsubmit="return validateForm()">
+    Name: <input type="text" name="name"><br><br>
+    Email: <input type="text" name="email"><br><br>
+    Password: <input type="password" name="password"><br><br>
+    <input type="submit" value="Submit">
+  </form>
+</body>
+</html>
